@@ -260,6 +260,176 @@
               </a>
             </div>
           </article>
+
+          <!-- Project 4: Oregon Precipitation Trend Surface -->
+          <article
+            class="group grid sm:grid-cols-[1fr_2fr] gap-6 rounded-xl border border-slate-700/20 bg-basalt p-6 sm:p-8 hover:border-sage transition-colors"
+          >
+            <div>
+              <span class="font-mono text-xs text-clay">04 &middot; Spatial Statistics</span>
+              <h3 class="mt-2 text-xl font-semibold tracking-tight text-ink">
+                Oregon Precipitation Trend Surface
+              </h3>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-mono text-moss">
+                <span class="bg-ink/10 rounded px-2 py-0.5">ArcGIS Pro</span>
+                <span class="bg-ink/10 rounded px-2 py-0.5">Geostatistical Analyst</span>
+                <span class="bg-ink/10 rounded px-2 py-0.5">Python</span>
+                <span class="bg-ink/10 rounded px-2 py-0.5">Moran's I</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-moss leading-relaxed">
+                I fit polynomial trend surfaces (orders 1 through 5) to 428 NOAA precipitation
+                normals across Oregon, the same technique that produces a near-perfect regional
+                gradient for textbook examples like Kansas in Gimond's
+                <em>Intro to GIS and Spatial Analysis</em>. Oregon refused to cooperate:
+                <strong class="text-ink">R&sup2; plateaued around 0.41</strong> even at higher
+                orders, and the zero-centered residual map redrew the Cascades and Coast Range out of
+                the leftover error. I ran Global Moran's I on the residuals to check whether that
+                visual clustering was real, and it was:
+                <strong class="text-ink">I &asymp; 0.59</strong>, essentially unchanged from order 1
+                to order 3, since a low-order polynomial is nearly flat across any single station's
+                nearest neighbors and can't absorb mountain-range-scale structure. I built a 3D scene
+                in ArcGIS Pro (and a matching Python figure) with the fitted surface as a floating
+                sheet and each station suspended at its measured precipitation, so the residual is a
+                visible vertical gap. The finding: only about 40% of Oregon's rainfall pattern is
+                explained by location alone; the rest is exactly the local, spatially autocorrelated
+                structure that motivates kriging.
+              </p>
+              <div class="mt-10 overflow-x-auto">
+                <table class="w-full text-xs font-mono text-moss border-collapse">
+                  <caption class="text-left text-[11px] uppercase tracking-wide text-sage mb-1">
+                    Global Moran's I, 428 stations (k = 8 nearest neighbors)
+                  </caption>
+                  <thead>
+                    <tr class="text-sage border-b border-white/10">
+                      <th class="text-left font-normal py-1 pr-4">Field</th>
+                      <th class="text-right font-normal py-1 pr-4">Moran's I</th>
+                      <th class="text-right font-normal py-1">z-score</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-b border-white/5">
+                      <td class="py-1 pr-4">raw ann_prcp_in</td>
+                      <td class="text-right pr-4">0.717</td>
+                      <td class="text-right">32.07</td>
+                    </tr>
+                    <tr class="border-b border-white/5">
+                      <td class="py-1 pr-4">residuals, order 1</td>
+                      <td class="text-right pr-4">0.594</td>
+                      <td class="text-right">26.64</td>
+                    </tr>
+                    <tr class="border-b border-white/5">
+                      <td class="py-1 pr-4">residuals, order 2</td>
+                      <td class="text-right pr-4">0.594</td>
+                      <td class="text-right">26.70</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 pr-4">residuals, order 3</td>
+                      <td class="text-right pr-4">0.594</td>
+                      <td class="text-right">26.66</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="mt-2 text-xs text-moss">
+                  All p &lt; 0.000001. Removing the trend barely moves the ladder: the trend surface
+                  operates at state scale, but Moran's I here is measuring neighbor-scale clustering,
+                  so a bendier surface can't touch it. The autocorrelation lives at mountain-range
+                  scale, not polynomial order.
+                </p>
+              </div>
+              <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <a
+                  href="img/gimond/Relationship%20between%20X_FT%20and%20ann_prcp_in.jpg"
+                  target="_blank"
+                  rel="noopener"
+                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                >
+                  <img
+                    src="img/gimond/Relationship%20between%20X_FT%20and%20ann_prcp_in.jpg"
+                    alt="Scatter plot of precipitation vs. easting, R-squared 0.31: a clear west-to-east drying gradient"
+                    class="w-full h-full object-cover aspect-square"
+                    loading="lazy"
+                  />
+                </a>
+                <a
+                  href="img/gimond/Relationship%20between%20Y_FT%20and%20ann_prcp_in.jpg"
+                  target="_blank"
+                  rel="noopener"
+                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                >
+                  <img
+                    src="img/gimond/Relationship%20between%20Y_FT%20and%20ann_prcp_in.jpg"
+                    alt="Scatter plot of precipitation vs. northing, R-squared 0.01: almost no north-south trend"
+                    class="w-full h-full object-cover aspect-square"
+                    loading="lazy"
+                  />
+                </a>
+                <a
+                  href="img/gimond/Oregon%20Station%20Points.png"
+                  target="_blank"
+                  rel="noopener"
+                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                >
+                  <img
+                    src="img/gimond/Oregon%20Station%20Points.png"
+                    alt="Map of 428 Oregon stations colored by trend-surface residual, showing the Coast Range and Cascades emerging as wetter-than-trend"
+                    class="w-full h-full object-cover aspect-square"
+                    loading="lazy"
+                  />
+                </a>
+                <a
+                  href="img/gimond/Oregon%20Station%20Points%20and%20Trend.png"
+                  target="_blank"
+                  rel="noopener"
+                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                >
+                  <img
+                    src="img/gimond/Oregon%20Station%20Points%20and%20Trend.png"
+                    alt="Second-order polynomial trend surface as banded contours, with station residuals overlaid"
+                    class="w-full h-full object-cover aspect-square"
+                    loading="lazy"
+                  />
+                </a>
+                <a
+                  href="img/gimond/Station%20Points%20and%20Trend%203D.png"
+                  target="_blank"
+                  rel="noopener"
+                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                >
+                  <img
+                    src="img/gimond/Station%20Points%20and%20Trend%203D.png"
+                    alt="Python 3D render of the second-order trend surface with stations colored by whether they sit above or below trend"
+                    class="w-full h-full object-cover aspect-square"
+                    loading="lazy"
+                  />
+                </a>
+                <a
+                  href="img/gimond/oregon_trend_surface_3d.png"
+                  target="_blank"
+                  rel="noopener"
+                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                >
+                  <img
+                    src="img/gimond/oregon_trend_surface_3d.png"
+                    alt="ArcGIS Pro 3D scene of the trend surface draped over Oregon"
+                    class="w-full h-full object-cover aspect-square"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
+              <p class="mt-3 text-xs text-moss/80">
+                Adapted from
+                <a
+                  href="https://mgimond.github.io/Spatial/chp12_0.html"
+                  target="_blank"
+                  rel="noopener"
+                  class="text-clay hover:underline"
+                  >Manuel Gimond's <em>Intro to GIS and Spatial Analysis</em>, ch. 12</a
+                >, run on Oregon data instead of the book's Kansas example.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
