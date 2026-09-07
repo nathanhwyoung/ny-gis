@@ -60,9 +60,9 @@
         <h1 class="sr-only">Nathan Young - GIS &amp; Spatial Analysis</h1>
         <p class="mt-6 text-lg text-moss max-w-2xl leading-relaxed">
           I use GIS to understand the natural world. I spent 9 years doing web development, so I'm
-          comfortable with the parts that aren't mapping: figuring out what the data actually
-          means, wrangling it into shape, automating the repetitive work, and building something
-          people can actually use. The projects below are recent coursework and self-directed work.
+          comfortable with the parts that aren't mapping: figuring out what the data actually means,
+          wrangling it into shape, automating the repetitive work, and building something people can
+          actually use. The projects below are recent coursework and self-directed work.
         </p>
         <div class="mt-9 flex flex-wrap gap-3">
           <a
@@ -116,11 +116,10 @@
                 (mostly) Oregon from federal and NGO sources (American Rivers, NID, NOAA), and
                 publishing a hosted feature layer with an interactive Web Map and Dashboard. I
                 joined the dam locations to NHDPlus flowlines and traced upstream to estimate the
-                river miles of fish habitat each removal reopened. I used spatial
-                joins to StreamNet, ODFW, and NOAA/USFWS critical habitat layers to identify the
-                endangered species affected by each dam removal. The layer follows a 24-field schema
-                with a data dictionary that records the source, method, and fill rate for every
-                attribute.
+                river miles of fish habitat each removal reopened. I used spatial joins to
+                StreamNet, ODFW, and NOAA/USFWS critical habitat layers to identify the endangered
+                species affected by each dam removal. The layer follows a 24-field schema with a
+                data dictionary that records the source, method, and fill rate for every attribute.
               </p>
               <a
                 href="https://www.arcgis.com/apps/dashboards/4c05babd6600471e84ae47ba33d6f642"
@@ -427,6 +426,44 @@
                   >Manuel Gimond's <em>Intro to GIS and Spatial Analysis</em>, ch. 12</a
                 >, run on Oregon data instead of the book's Kansas example.
               </p>
+            </div>
+          </article>
+
+          <!-- Project 5: EO 14225 / critical habitat overlay -->
+          <article
+            class="group grid sm:grid-cols-[1fr_2fr] gap-6 rounded-xl border border-emerald-900/20 bg-spruce p-6 sm:p-8 hover:border-sage transition-colors"
+          >
+            <div>
+              <span class="font-mono text-xs text-clay"
+                >05 &middot; Policy Analysis + StoryMap</span
+              >
+              <h3 class="mt-2 text-xl font-semibold tracking-tight text-ink">
+                Executive Order 14225 in Oregon
+              </h3>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-mono text-moss">
+                <span class="bg-ink/10 rounded px-2 py-0.5">ArcGIS Pro</span>
+                <span class="bg-ink/10 rounded px-2 py-0.5">StoryMaps</span>
+                <span class="bg-ink/10 rounded px-2 py-0.5">Overlay analysis</span>
+                <span class="bg-ink/10 rounded px-2 py-0.5">EPSG 5070</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-moss leading-relaxed">
+                Executive Order 14225 directed federal agencies to expand timber production, and the
+                USDA followed by opening 112.6 million acres of national forest to expedited review.
+                Although there are many threads to follow in these actions, I chose to visualize a
+                dataset published by the USDA, overlaid with the critical habitat layers of the
+                Marbled Murrelet and the Northern Spotted Owl.
+              </p>
+              <a
+                href="https://arcg.is/1izqmK3"
+                target="_blank"
+                rel="noopener"
+                class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-clay hover:underline"
+              >
+                Open the StoryMap
+                <span aria-hidden="true">&rarr;</span>
+              </a>
             </div>
           </article>
         </div>
