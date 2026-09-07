@@ -114,9 +114,10 @@
               <p class="text-moss leading-relaxed">
                 This project involved compiling a statewide geodatabase of 95 dam removals in
                 (mostly) Oregon from federal and NGO sources (American Rivers, NID, NOAA), and
-                publishing a hosted feature layer with an interactive Web Map and Dashboard. I
-                joined the dam locations to NHDPlus flowlines and traced upstream to estimate the
-                river miles of fish habitat each removal reopened. I used spatial joins to
+                publishing a hosted feature layer with an interactive Web Map and Dashboard. The
+                river miles each removal reopened come from American Rivers and agency reporting. I
+                reconciled those into one field and wrote rules for the overlaps, so the Klamath
+                cascade's 400 miles counts once instead of four times. I used spatial joins to
                 StreamNet, ODFW, and NOAA/USFWS critical habitat layers to identify the endangered
                 species affected by each dam removal. The layer follows a 24-field schema with a
                 data dictionary that records the source, method, and fill rate for every attribute.
