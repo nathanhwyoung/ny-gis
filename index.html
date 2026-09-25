@@ -67,13 +67,13 @@
         <div class="mt-9 flex flex-wrap gap-3">
           <a
             href="#work"
-            class="inline-flex items-center rounded-md bg-ink text-paper px-5 py-2.5 text-sm font-medium hover:bg-moss transition-colors"
+            class="inline-flex items-center bg-ink text-paper px-5 py-2.5 text-sm font-medium hover:bg-moss transition-colors"
           >
             See the work
           </a>
           <a
             href="#contact"
-            class="inline-flex items-center rounded-md border border-moss/40 text-ink px-5 py-2.5 text-sm font-medium hover:border-clay hover:text-clay transition-colors"
+            class="inline-flex items-center border border-moss/40 text-ink px-5 py-2.5 text-sm font-medium hover:border-clay hover:text-clay transition-colors"
           >
             Get in touch
           </a>
@@ -95,21 +95,67 @@
         </div>
 
         <div class="grid gap-8">
-          <!-- Project 1: EO 14225 / critical habitat overlay -->
+          <!-- Project 1: West Coast dam removals -->
           <article
-            class="group grid sm:grid-cols-[1fr_2fr] gap-6 rounded-xl border border-emerald-900/20 bg-spruce p-6 sm:p-8 hover:border-sage transition-colors"
+            class="group grid sm:grid-cols-[1fr_2fr] gap-6 border border-emerald-900/20 bg-spruce p-6 sm:p-8 hover:border-sage transition-colors"
+          >
+            <div>
+              <span class="font-mono text-xs text-clay">01 &middot; Spatial Analysis + Web Map</span>
+              <h3 class="mt-2 text-xl font-semibold tracking-tight text-ink">
+                West Coast Dam Removals
+              </h3>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-mono text-moss">
+                <span class="bg-ink/10 px-2 py-0.5">D3</span>
+                <span class="bg-ink/10 px-2 py-0.5">R</span>
+                <span class="bg-ink/10 px-2 py-0.5">Python</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-moss leading-relaxed">
+                Every recorded dam removal in California, Oregon and Washington, mapped against ESA
+                critical habitat and recorded presence for 27 native fish species. The data pipeline
+                is written in R and Python, and the map is drawn with D3. The Methods tab covers how
+                each dam was matched to fish habitat, and the audit results are published with the
+                code. A similar version of this project previously appeared on this site. I moved the
+                project out of the Esri environment, built my own site, and expanded the area of study
+                from Oregon to California, Oregon, and Washington.
+              </p>
+              <a
+                href="https://dams.ny-gis.xyz"
+                target="_blank"
+                rel="noopener"
+                class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-clay hover:underline"
+              >
+                Open the map
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a
+                href="https://github.com/nathanhwyoung/west-coast-dam-removals"
+                target="_blank"
+                rel="noopener"
+                class="mt-4 ml-6 inline-flex items-center gap-1.5 text-sm font-medium text-clay hover:underline"
+              >
+                View the code
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: EO 14225 / critical habitat overlay -->
+          <article
+            class="group grid sm:grid-cols-[1fr_2fr] gap-6 border border-slate-700/20 bg-basalt p-6 sm:p-8 hover:border-sage transition-colors"
           >
             <div>
               <span class="font-mono text-xs text-clay"
-                >01 &middot; Policy Analysis + StoryMap</span
+                >02 &middot; Policy Analysis + StoryMap</span
               >
               <h3 class="mt-2 text-xl font-semibold tracking-tight text-ink">
                 Executive Order 14225 in Oregon
               </h3>
               <div class="mt-3 flex flex-wrap gap-2 text-xs font-mono text-moss">
-                <span class="bg-ink/10 rounded px-2 py-0.5">ArcGIS Pro</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">StoryMaps</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">Overlay analysis</span>
+                <span class="bg-ink/10 px-2 py-0.5">ArcGIS Pro</span>
+                <span class="bg-ink/10 px-2 py-0.5">StoryMaps</span>
+                <span class="bg-ink/10 px-2 py-0.5">Overlay analysis</span>
               </div>
             </div>
             <div>
@@ -132,57 +178,9 @@
             </div>
           </article>
 
-          <!-- Project 2: Dam Removal -->
-          <article
-            class="group grid sm:grid-cols-[1fr_2fr] gap-6 rounded-xl border border-slate-700/20 bg-basalt p-6 sm:p-8 hover:border-sage transition-colors"
-          >
-            <div>
-              <span class="font-mono text-xs text-clay">02 &middot; Analysis + Web GIS</span>
-              <h3 class="mt-2 text-xl font-semibold tracking-tight text-ink">
-                Oregon Dam Removal Tracker
-              </h3>
-              <div class="mt-3 flex flex-wrap gap-2 text-xs font-mono text-moss">
-                <span class="bg-ink/10 rounded px-2 py-0.5">ArcGIS Pro</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">AGOL</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">Python</span>
-              </div>
-            </div>
-            <div>
-              <p class="text-moss leading-relaxed">
-                This project involved compiling a statewide geodatabase of 95 dam removals in
-                (mostly) Oregon from federal and NGO sources (American Rivers, NID, NOAA), and
-                publishing a hosted feature layer with an interactive Web Map and Dashboard. The
-                river miles each removal reopened come from American Rivers and agency reporting. I
-                reconciled those into one field and wrote rules for the overlaps, so the Klamath
-                cascade's 400 miles counts once instead of four times. I used spatial joins to
-                StreamNet, ODFW, and NOAA/USFWS critical habitat layers to identify the endangered
-                species affected by each dam removal. The layer follows a 24-field schema with a
-                data dictionary that records the source, method, and fill rate for every attribute.
-              </p>
-              <a
-                href="https://www.arcgis.com/apps/dashboards/4c05babd6600471e84ae47ba33d6f642"
-                target="_blank"
-                rel="noopener"
-                class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-clay hover:underline"
-              >
-                Open the dashboard
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-              <a
-                href="https://www.arcgis.com/home/item.html?id=4c05babd6600471e84ae47ba33d6f642"
-                target="_blank"
-                rel="noopener"
-                class="mt-4 ml-6 inline-flex items-center gap-1.5 text-sm font-medium text-clay hover:underline"
-              >
-                View in AGOL
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-          </article>
-
           <!-- Project 3: White Oak -->
           <article
-            class="group grid sm:grid-cols-[1fr_2fr] gap-6 rounded-xl border border-emerald-900/20 bg-spruce p-6 sm:p-8 hover:border-sage transition-colors"
+            class="group grid sm:grid-cols-[1fr_2fr] gap-6 border border-emerald-900/20 bg-spruce p-6 sm:p-8 hover:border-sage transition-colors"
           >
             <div>
               <span class="font-mono text-xs text-clay">03 &middot; Field Data Collection</span>
@@ -190,9 +188,9 @@
                 Oregon White Oak Survey
               </h3>
               <div class="mt-3 flex flex-wrap gap-2 text-xs font-mono text-moss">
-                <span class="bg-ink/10 rounded px-2 py-0.5">Field Maps</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">ArcGIS Pro</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">AGOL</span>
+                <span class="bg-ink/10 px-2 py-0.5">Field Maps</span>
+                <span class="bg-ink/10 px-2 py-0.5">ArcGIS Pro</span>
+                <span class="bg-ink/10 px-2 py-0.5">AGOL</span>
               </div>
             </div>
             <div>
@@ -230,7 +228,7 @@
 
           <!-- Project 4: Osprey -->
           <article
-            class="group grid sm:grid-cols-[1fr_2fr] gap-6 rounded-xl border border-slate-700/20 bg-basalt p-6 sm:p-8 hover:border-sage transition-colors"
+            class="group grid sm:grid-cols-[1fr_2fr] gap-6 border border-slate-700/20 bg-basalt p-6 sm:p-8 hover:border-sage transition-colors"
           >
             <div>
               <span class="font-mono text-xs text-clay">04 &middot; Data Science / Python</span>
@@ -238,10 +236,10 @@
                 Osprey Migration Rest Stops
               </h3>
               <div class="mt-3 flex flex-wrap gap-2 text-xs font-mono text-moss">
-                <span class="bg-ink/10 rounded px-2 py-0.5">pandas</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">scikit-learn</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">DBSCAN</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">ArcGIS Pro</span>
+                <span class="bg-ink/10 px-2 py-0.5">pandas</span>
+                <span class="bg-ink/10 px-2 py-0.5">scikit-learn</span>
+                <span class="bg-ink/10 px-2 py-0.5">DBSCAN</span>
+                <span class="bg-ink/10 px-2 py-0.5">ArcGIS Pro</span>
               </div>
             </div>
             <div>
@@ -299,7 +297,7 @@
 
           <!-- Project 5: Oregon Precipitation Trend Surface -->
           <article
-            class="group grid sm:grid-cols-[1fr_2fr] gap-6 rounded-xl border border-emerald-900/20 bg-spruce p-6 sm:p-8 hover:border-sage transition-colors"
+            class="group grid sm:grid-cols-[1fr_2fr] gap-6 border border-emerald-900/20 bg-spruce p-6 sm:p-8 hover:border-sage transition-colors"
           >
             <div>
               <span class="font-mono text-xs text-clay">05 &middot; Spatial Statistics</span>
@@ -307,10 +305,10 @@
                 Oregon Precipitation Trend Surface
               </h3>
               <div class="mt-3 flex flex-wrap gap-2 text-xs font-mono text-moss">
-                <span class="bg-ink/10 rounded px-2 py-0.5">ArcGIS Pro</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">Geostatistical Analyst</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">Python</span>
-                <span class="bg-ink/10 rounded px-2 py-0.5">Moran's I</span>
+                <span class="bg-ink/10 px-2 py-0.5">ArcGIS Pro</span>
+                <span class="bg-ink/10 px-2 py-0.5">Geostatistical Analyst</span>
+                <span class="bg-ink/10 px-2 py-0.5">Python</span>
+                <span class="bg-ink/10 px-2 py-0.5">Moran's I</span>
               </div>
             </div>
             <div>
@@ -379,7 +377,7 @@
                   href="img/gimond/Relationship%20between%20X_FT%20and%20ann_prcp_in.jpg"
                   target="_blank"
                   rel="noopener"
-                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                  class="block overflow-hidden border border-white/10 hover:border-clay transition-colors"
                 >
                   <img
                     src="img/gimond/Relationship%20between%20X_FT%20and%20ann_prcp_in.jpg"
@@ -392,7 +390,7 @@
                   href="img/gimond/Relationship%20between%20Y_FT%20and%20ann_prcp_in.jpg"
                   target="_blank"
                   rel="noopener"
-                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                  class="block overflow-hidden border border-white/10 hover:border-clay transition-colors"
                 >
                   <img
                     src="img/gimond/Relationship%20between%20Y_FT%20and%20ann_prcp_in.jpg"
@@ -405,7 +403,7 @@
                   href="img/gimond/Oregon%20Station%20Points.png"
                   target="_blank"
                   rel="noopener"
-                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                  class="block overflow-hidden border border-white/10 hover:border-clay transition-colors"
                 >
                   <img
                     src="img/gimond/Oregon%20Station%20Points.png"
@@ -418,7 +416,7 @@
                   href="img/gimond/Oregon%20Station%20Points%20and%20Trend.png"
                   target="_blank"
                   rel="noopener"
-                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                  class="block overflow-hidden border border-white/10 hover:border-clay transition-colors"
                 >
                   <img
                     src="img/gimond/Oregon%20Station%20Points%20and%20Trend.png"
@@ -431,7 +429,7 @@
                   href="img/gimond/Station%20Points%20and%20Trend%203D.png"
                   target="_blank"
                   rel="noopener"
-                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                  class="block overflow-hidden border border-white/10 hover:border-clay transition-colors"
                 >
                   <img
                     src="img/gimond/Station%20Points%20and%20Trend%203D.png"
@@ -444,7 +442,7 @@
                   href="img/gimond/oregon_trend_surface_3d.png"
                   target="_blank"
                   rel="noopener"
-                  class="block rounded-md overflow-hidden border border-white/10 hover:border-clay transition-colors"
+                  class="block overflow-hidden border border-white/10 hover:border-clay transition-colors"
                 >
                   <img
                     src="img/gimond/oregon_trend_surface_3d.png"
