@@ -59,10 +59,9 @@
         </p>
         <h1 class="sr-only">Nathan Young - GIS &amp; Spatial Analysis</h1>
         <p class="mt-6 text-lg text-moss max-w-2xl leading-relaxed">
-          I use GIS to understand the natural world. I spent 9 years doing web development, so I'm
-          comfortable with the parts that aren't mapping: figuring out what the data actually means,
-          wrangling it into shape, automating the repetitive work, and building something people can
-          actually use. The projects below are recent coursework and self-directed work.
+          I use GIS to understand the natural world. I spent 9 years doing web development,
+          and am currently studying GIS. The projects below are recent coursework and self-directed
+          work.
         </p>
         <div class="mt-9 flex flex-wrap gap-3">
           <a
@@ -118,8 +117,7 @@
                 Canopy cover went from 95.9% to 91.7%, and 68% of the hexagons lost height on
                 average. The 2024 flight was denser, so its points were thinned to match 2014 before
                 heights were compared. The poster also looks at the trees PGE has proposed removing
-                for its Harborton transmission line. This was my final project for Remote Sensing at
-                PCC.
+                for its Harborton transmission line.
               </p>
               <a
                 href="Nathan_Young_GEO246_FINAL.pdf"
@@ -306,15 +304,15 @@
                   class="text-clay hover:underline"
                   >Net Squared Displacement</a
                 >
-                to flag stationary segments and clusters them with
+                to flag stationary segments, then groups each bird's segments into stopovers with
                 <a
                   href="https://en.wikipedia.org/wiki/DBSCAN"
                   target="_blank"
                   rel="noopener"
                   class="text-clay hover:underline"
                   >DBSCAN</a
-                >
-                to find shared stopovers. It identified
+                >. Stopovers from different birds within 50 km of each other were counted as shared.
+                The script identified
                 <strong class="text-ink">78 stopovers, 24 of them shared</strong>.
               </p>
               <a
@@ -356,22 +354,14 @@
             </div>
             <div>
               <p class="text-moss leading-relaxed">
-                I fit polynomial trend surfaces (orders 1 through 5) to 428 NOAA precipitation
-                normals across Oregon, the same technique that produces a near-perfect regional
-                gradient for textbook examples like Kansas in Gimond's
-                <em>Intro to GIS and Spatial Analysis</em>. Oregon refused to cooperate:
-                <strong class="text-ink">R&sup2; plateaued around 0.41</strong> even at higher
-                orders, and the zero-centered residual map redrew the Cascades and Coast Range out
-                of the leftover error. I ran Global Moran's I on the residuals to check whether that
-                visual clustering was real, and it was:
-                <strong class="text-ink">I &asymp; 0.59</strong>, essentially unchanged from order 1
-                to order 3, since a low-order polynomial is nearly flat across any single station's
-                nearest neighbors and can't absorb mountain-range-scale structure. I built a 3D
-                scene in ArcGIS Pro (and a matching Python figure) with the fitted surface as a
-                floating sheet and each station suspended at its measured precipitation, so the
-                residual is a visible vertical gap. The finding: only about 40% of Oregon's rainfall
-                pattern is explained by location alone; the rest is exactly the local, spatially
-                autocorrelated structure that motivates kriging.
+                I fit polynomial trend surfaces to precipitation normals from 428 NOAA stations to
+                see how much of Oregon's rainfall pattern a smooth statewide trend could explain.
+                The answer was about 40% (<strong class="text-ink">R&sup2; &asymp; 0.41</strong>).
+                The Coast Range and the Cascades were wetter than the trend predicted, and a Global
+                Moran's I test confirmed that the errors were clustered (<strong class="text-ink"
+                  >I &asymp; 0.59</strong
+                >). Mapping rainfall in Oregon takes a method that also uses local patterns, such as
+                kriging.
               </p>
               <div class="mt-10 overflow-x-auto">
                 <table class="w-full text-xs font-mono text-moss border-collapse">
@@ -408,12 +398,7 @@
                     </tr>
                   </tbody>
                 </table>
-                <p class="mt-2 text-xs text-moss">
-                  All p &lt; 0.000001. Removing the trend barely moves the ladder: the trend surface
-                  operates at state scale, but Moran's I here is measuring neighbor-scale
-                  clustering, so a bendier surface can't touch it. The autocorrelation lives at
-                  mountain-range scale, not polynomial order.
-                </p>
+                <p class="mt-2 text-xs text-moss">All p &lt; 0.000001</p>
               </div>
               <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <a
